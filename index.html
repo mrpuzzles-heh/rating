@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Оцените PuzzleVision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background-image: url('https://i.ibb.co/Fkm6wVMX/132-20260614135028.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Press Start 2P', 'Courier New', monospace;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 550px;
+            width: 100%;
+            background: rgba(255, 233, 180, 0.2);
+            border-radius: 64px 64px 48px 48px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.4), inset 0 1px 4px rgba(255,255,200,0.4);
+            padding: 30px 20px 40px;
+            text-align: center;
+            border: 2px solid rgba(255, 220, 150, 0.6);
+            position: relative;
+        }
+
+        .copyright {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.45rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-shadow: 1px 1px 0 rgba(243, 179, 61, 0.8), 2px 2px 0 rgba(185, 127, 46, 0.6);
+            letter-spacing: 0.5px;
+            text-align: center;
+            white-space: normal;
+            word-wrap: break-word;
+            max-width: 90%;
+            margin: 0 auto;
+            position: absolute;
+            top: -35px;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            background: transparent;
+            line-height: 1.4;
+        }
+        
+        .copyright-line1,
+        .copyright-line2 {
+            display: block;
+        }
+        
+        @media (max-width: 480px) {
+            .copyright {
+                font-size: 0.35rem;
+                top: -30px;
+            }
+        }
+
+        .mario-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 1.1rem;
+            line-height: 1.4;
+            color: #ffffff;
+            text-shadow: 2px 2px 0 #f3b33d, 4px 4px 0 #b97f2e;
+            margin-top: 10px;
+            margin-bottom: 25px;
+            letter-spacing: 0px;
+            white-space: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding-bottom: 5px;
+            transition: all 0.2s;
+        }
+        
+        @media (max-width: 480px) {
+            .mario-title {
+                font-size: 0.85rem;
+            }
+        }
+
+        .stars-rating {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            margin: 20px 0 25px;
+        }
+        
+        .star-row {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(200, 170, 100, 0.35);
+            border: 2px solid rgba(255, 220, 150, 0.8);
+            border-radius: 60px;
+            padding: 8px 20px;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(2px);
+            min-width: 140px;
+        }
+        
+        .star-row.active-plate {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 220, 150, 0.9);
+        }
+        
+        .stars-container {
+            display: inline-flex;
+            gap: 8px;
+        }
+        
+        .star-emoji {
+            font-size: 52px;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.1s;
+            background: none;
+            border: none;
+            padding: 5px 8px;
+            line-height: 1;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        .star-emoji:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 8px gold);
+        }
+        .star-emoji:active {
+            transform: scale(0.95);
+        }
+        
+        .stats-count {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.7rem;
+            color: #ffecb3;
+            text-shadow: 1px 1px 0 #7a3e1a;
+            margin-top: 6px;
+            letter-spacing: 1px;
+            display: none;
+        }
+        
+        .stats-count.visible {
+            display: block;
+        }
+        
+        @media (max-width: 480px) {
+            .star-row {
+                padding: 5px 12px;
+            }
+            .star-emoji {
+                font-size: 40px;
+                padding: 2px 4px;
+            }
+            .stats-count {
+                font-size: 0.55rem;
+            }
+        }
+
+        .feedback-area {
+            background: rgba(245, 188, 112, 0.85);
+            background: linear-gradient(145deg, rgba(245, 188, 112, 0.9), rgba(243, 169, 61, 0.85));
+            border-radius: 48px;
+            padding: 20px 20px 25px;
+            margin: 15px 0 10px;
+            backdrop-filter: blur(4px);
+            box-shadow: inset 0 1px 4px rgba(255,255,200,0.6), 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 223, 170, 0.8);
+        }
+        .message-text {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #2c1a0c;
+            text-shadow: 1px 1px 0 #ffdfaa;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            word-break: break-word;
+            line-height: 1.5;
+            font-family: 'Press Start 2P', monospace;
+        }
+        .continue-btn {
+            background: #2c1a0c;
+            border: none;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.8rem;
+            padding: 12px 24px;
+            border-radius: 60px;
+            color: #f5bc70;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.1s linear;
+            margin-top: 12px;
+            box-shadow: 0 4px 0 #5a3a1a;
+            width: 80%;
+        }
+        .continue-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #5a3a1a;
+        }
+
+        .floating-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        .float-item {
+            position: absolute;
+            font-size: 35px;
+            animation: flyUp 2s ease-out forwards;
+            opacity: 0.9;
+        }
+        @keyframes flyUp {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-500px) scale(1.3);
+                opacity: 0;
+            }
+        }
+        .custom-image {
+            max-width: 100%;
+            border-radius: 32px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="copyright">
+        <span class="copyright-line1">© 2026 Puzzlevision™.</span>
+        <span class="copyright-line2">Все права защищены</span>
+    </div>
+    
+    <div class="mario-title" id="mainTitle">
+        ОЦЕНИТЕ PUZZLEVISION™!
+    </div>
+
+    <div class="stars-rating" id="starsContainer">
+        <div class="star-row" data-value="1">
+            <div class="stars-container">
+                <button class="star-emoji">⭐</button>
+            </div>
+            <div class="stats-count" id="count-1">0 голосов</div>
+        </div>
+        <div class="star-row" data-value="2">
+            <div class="stars-container">
+                <button class="star-emoji">⭐⭐</button>
+            </div>
+            <div class="stats-count" id="count-2">0 голосов</div>
+        </div>
+        <div class="star-row" data-value="3">
+            <div class="stars-container">
+                <button class="star-emoji">⭐⭐⭐</button>
+            </div>
+            <div class="stats-count" id="count-3">0 голосов</div>
+        </div>
+        <div class="star-row" data-value="4">
+            <div class="stars-container">
+                <button class="star-emoji">⭐⭐⭐⭐</button>
+            </div>
+            <div class="stats-count" id="count-4">0 голосов</div>
+        </div>
+        <div class="star-row" data-value="5">
+            <div class="stars-container">
+                <button class="star-emoji">⭐⭐⭐⭐⭐</button>
+            </div>
+            <div class="stats-count" id="count-5">0 голосов</div>
+        </div>
+    </div>
+
+    <div class="feedback-area" id="feedbackArea">
+        <div class="message-text" id="dynamicMessage">
+            ПОСТАВИТЬ ОЦЕНКУ!
+        </div>
+        <button class="continue-btn" id="continueButton" style="display: none;">ПРОДОЛЖИТЬ</button>
+    </div>
+</div>
+
+<script>
+    // Загружаем голоса из localStorage
+    let votes = {
+        1: 0,
+        2: 0,
+        3: 0,
+        4: 0,
+        5: 0
+    };
+    
+    function loadVotes() {
+        const saved = localStorage.getItem('puzzlevision_votes');
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                for (let i = 1; i <= 5; i++) {
+                    if (typeof parsed[i] === 'number') {
+                        votes[i] = parsed[i];
+                    }
+                }
+            } catch(e) {}
+        }
+        updateStatsDisplay();
+    }
+    
+    function saveVotes() {
+        localStorage.setItem('puzzlevision_votes', JSON.stringify(votes));
+    }
+    
+    let chosenRating = null;
+    let waitingForFinalMessage = false; // Ожидаем финальной благодарности
+    let showingStats = false;
+    
+    const dynamicMessageDiv = document.getElementById('dynamicMessage');
+    const continueBtn = document.getElementById('continueButton');
+    const mainTitle = document.getElementById('mainTitle');
+    
+    function updateStatsDisplay() {
+        for (let i = 1; i <= 5; i++) {
+            const countElement = document.getElementById(`count-${i}`);
+            if (countElement) {
+                const voteCount = votes[i];
+                let word = 'голосов';
+                if (voteCount % 10 === 1 && voteCount % 100 !== 11) word = 'голос';
+                else if ([2,3,4].includes(voteCount % 10) && ![12,13,14].includes(voteCount % 100)) word = 'голоса';
+                countElement.innerHTML = `${voteCount} ${word}`;
+            }
+        }
+    }
+    
+    function addVote(rating) {
+        if (votes[rating] !== undefined) {
+            votes[rating]++;
+            updateStatsDisplay();
+            saveVotes();
+        }
+    }
+    
+    function showStatistics() {
+        showingStats = true;
+        mainTitle.innerHTML = 'СТАТИСТИКА:';
+        
+        document.querySelectorAll('.stats-count').forEach(el => {
+            el.classList.add('visible');
+        });
+        
+        document.querySelectorAll('.star-emoji').forEach(btn => {
+            btn.style.cursor = 'default';
+            btn.style.opacity = '0.8';
+        });
+        
+        resetActivePlates();
+        continueBtn.style.display = 'none';
+        waitingForFinalMessage = false;
+        dynamicMessageDiv.innerHTML = 'ВАШЕ МНЕНИЕ БЫЛО УЧТЕНО!';
+    }
+    
+    function resetActivePlates() {
+        document.querySelectorAll('.star-row').forEach(row => {
+            row.classList.remove('active-plate');
+        });
+    }
+
+    function spawnFloatingEmojis(emojisArray, count) {
+        const container = document.createElement('div');
+        container.classList.add('floating-animation');
+        document.body.appendChild(container);
+        
+        for(let i = 0; i < count; i++) {
+            const item = document.createElement('div');
+            item.classList.add('float-item');
+            const randomEmoji = emojisArray[Math.floor(Math.random() * emojisArray.length)];
+            item.innerHTML = randomEmoji;
+            item.style.left = Math.random() * 100 + '%';
+            item.style.bottom = '-20px';
+            item.style.animationDelay = Math.random() * 0.5 + 's';
+            item.style.fontSize = (25 + Math.random() * 35) + 'px';
+            container.appendChild(item);
+        }
+        
+        setTimeout(() => {
+            if(container.parentNode) container.remove();
+        }, 2500);
+    }
+
+    function showPreMessage(rating) {
+        let preMessage = "";
+        switch(rating) {
+            case 1: preMessage = "Оу..."; break;
+            case 2: preMessage = "..Хорошо"; break;
+            case 3: preMessage = "..Хм, неплохо"; break;
+            case 4: preMessage = "ПРЕКРАСНО!"; break;
+            case 5: preMessage = "ОХ, ЭТО ПРЕВОСХОДНО!!"; break;
+            default: preMessage = "";
+        }
+        dynamicMessageDiv.innerHTML = preMessage;
+        continueBtn.style.display = "block";
+        waitingForFinalMessage = false;
+    }
+
+    function showFinalThanks(rating) {
+        let finalMessage = "";
+        switch(rating) {
+            case 1:
+            case 2:
+            case 3:
+                finalMessage = "Спасибо за оценку.";
+                break;
+            case 4:
+                finalMessage = "Благодарю за оценку!";
+                break;
+            case 5:
+                finalMessage = "БЛАГОДАРЮ за оценку, дорогуша!";
+                break;
+            default: finalMessage = "Спасибо!";
+        }
+        dynamicMessageDiv.innerHTML = finalMessage;
+        continueBtn.style.display = "block";
+        waitingForFinalMessage = true;
+    }
+
+    function onStarClick(ratingValue, rowElement) {
+        if (waitingForFinalMessage || showingStats) return;
+        chosenRating = ratingValue;
+        
+        resetActivePlates();
+        rowElement.classList.add('active-plate');
+        
+        if(ratingValue === 4) {
+            spawnFloatingEmojis(['⭐'], 25);
+        } else if(ratingValue === 5) {
+            const heartsAndStars = ['❤️', '🔥', '❤️‍🔥', '💖', '💗', '⭐', '🌟'];
+            spawnFloatingEmojis(heartsAndStars, 55);
+        }
+        
+        showPreMessage(ratingValue);
+    }
+
+    // Обработчик кнопки "ПРОДОЛЖИТЬ" — универсальный
+    continueBtn.onclick = () => {
+        if (showingStats) return;
+        
+        if (!waitingForFinalMessage && chosenRating !== null) {
+            // Первый этап: показываем финальную благодарность
+            showFinalThanks(chosenRating);
+            addVote(chosenRating);
+        } 
+        else if (waitingForFinalMessage && chosenRating !== null) {
+            // Второй этап: показываем статистику
+            showStatistics();
+        }
+    };
+
+    // Навешиваем обработчики на звёзды
+    const starRows = document.querySelectorAll('.star-row');
+    starRows.forEach(row => {
+        const btn = row.querySelector('.star-emoji');
+        const ratingValue = parseInt(row.getAttribute('data-value'), 10);
+        if (btn) {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!isNaN(ratingValue)) onStarClick(ratingValue, row);
+            });
+        }
+    });
+    
+    loadVotes();
+</script>
+</body>
+</html>
